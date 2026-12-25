@@ -572,6 +572,22 @@ axiflavon once QCD is included. Tree-level physics is unchanged.
 - **Follow-up.** The axion constraints (stellar cooling, dark matter, the QCD-induced mass) are listed in
   `NEXT_STEPS.md` without numbers.
 
+## feynlag pin moved to `0.6.0` (2026-12-24)
+
+- **Pin.** From `feynlag==0.5.2` to `feynlag==0.6.0` (tag `v0.6.0` = `c657497`). No FG row is resolved; FG-3 stays open.
+- **Vacuum fix** (a scalar with no registered VEV is now zeroed at the vacuum, `Vacuum.unbroken`). No model has such a
+  scalar: every `Scalar` in every `bundle.model` (and `froggatt_nielsen`'s `model_exact`) has a registered VEV: $H$
+  ($H^0$) everywhere, $S$ ($v_S$) in `sm_singlet_z2`, $H_1$, $H_2$ in `thdm_type2`, $\phi$ in `froggatt_nielsen`
+  (audited at 0.5.2). So `tadpoles()`, `solve_tadpoles()` and `mass_matrix()` cannot move. The two toy models built
+  in tests (`seesaw_type1` `triplet_toy`, `froggatt_nielsen` `fn_wrong_charges`) only run `check_invariance`.
+- **Cache fix** (the model cache is cleared when VEV registrations change). Every `expand_vev` call precedes its
+  `Model(...)`; no test, script or helper registers a VEV later.
+- **Workarounds removed.** None existed for either fix.
+- **Result.** Fast suite, `build_outputs.py --check` and `build_genealogy.py --check` unchanged: physics and outputs
+  identical at the new pin.
+- **Not adopted here.** The new VSS decays ($`A \to Zh`$, $`H^\pm \to W^\pm h`$) and BSM loops in $`h \to \gamma\gamma`$
+  (the $`H^\pm`$ loop) would serve `thdm_type2`; listed in its `NEXT_STEPS.md`.
+
 ## What to do next
 
 - Attempt L4 for `sm_singlet_z2` ($e^+e^- \to Z h_1$ against the stock `sm` result times $\cos^2\theta$) with the MG5 at `~/.local/mg5dl`.
